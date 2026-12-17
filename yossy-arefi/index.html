@@ -391,79 +391,90 @@
     .recipe-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
     .recipe-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #231D19;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
     .recipe-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 36px rgba(24, 20, 17, 0.1);
+      transform: translateY(-6px);
+      box-shadow: 0 28px 56px rgba(24, 20, 17, 0.22);
     }
-    .rc-meta-row {
+    .recipe-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .recipe-card:hover img {
+      transform: scale(1.045);
+    }
+    .rc-top-pills {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      padding: 16px 16px 0;
     }
-    .rc-chip {
+    .rc-glass-pill {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--muted);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(21, 18, 16, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .rc-chip.paid {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .rc-glass-pill.accent {
+      background: rgba(165, 63, 43, 0.88);
+      border-color: rgba(255, 255, 255, 0.22);
     }
-    .rc-stats {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--muted);
+    .rc-scrim {
+      position: relative;
+      z-index: 2;
+      padding: 64px 20px 20px;
+      background: linear-gradient(to top, rgba(18, 14, 12, 0.94) 0%, rgba(18, 14, 12, 0.62) 56%, rgba(18, 14, 12, 0) 100%);
+      color: #FFFFFF;
     }
-    .recipe-card h3 {
-      margin: 10px 0 6px;
+    .rc-scrim h3 {
+      margin: 0 0 6px;
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 25px;
-      line-height: 1.08;
+      font-size: 28px;
+      line-height: 1.05;
       font-weight: 400;
     }
-    .recipe-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .rc-actions {
+    .rc-subline {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.84);
     }
-    .open-card-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      cursor: pointer;
+    .rc-cta-dot {
+      color: #F2B2A2;
+      font-weight: 600;
     }
-    .open-card-btn:hover { text-decoration: underline; }
 
     /* Section 02: Complete Books Shelf */
     .books-grid {
@@ -977,93 +988,93 @@
         </div>
 
         <div class="recipe-grid" id="recipeGrid">
-          <article class="recipe-card" data-tags="onebowl fruit">
-            <div>
-              <div class="rc-meta-row">
-                <span class="rc-chip paid">Subscriber Favorite · Nov 12</span>
-                <span class="rc-stats">45 min · 1 bowl</span>
-              </div>
-              <h3>Creamy Meyer Lemon &amp; Grapefruit Pie</h3>
-              <p>Tart pink grapefruit and floral Meyer lemon custard in a baked graham crust topped with cold mascarpone cream.</p>
+          <article class="recipe-card" data-tags="onebowl fruit" onclick="openRecipe('pie')">
+            <img src="https://substackcdn.com/image/fetch/$s_!fLbm!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc8ea6fb8-ec24-4f72-979f-4288eceeda1c_4320x2802.jpeg" alt="Creamy Meyer Lemon and Grapefruit Pie" />
+            <div class="rc-top-pills">
+              <span class="rc-glass-pill">45 min · 1 bowl</span>
+              <span class="rc-glass-pill accent">Substack</span>
             </div>
-            <div class="rc-actions">
-              <button class="open-card-btn" onclick="openRecipe('pie')">Open Recipe Card (Cups/g) &rarr;</button>
-              <a class="mono" href="https://yossyarefi.substack.com/p/creamy-meyer-lemon-and-grapefruit" target="_blank" rel="noopener">Substack</a>
+            <div class="rc-scrim">
+              <h3>Meyer Lemon &amp; Grapefruit Pie</h3>
+              <div class="rc-subline">
+                <span>Graham crust + mascarpone cream</span>
+                <span class="rc-cta-dot">Cups / g &rarr;</span>
+              </div>
             </div>
           </article>
 
-          <article class="recipe-card" data-tags="onebowl cookie2026">
-            <div>
-              <div class="rc-meta-row">
-                <span class="rc-chip">Free Bonus · Dec 11</span>
-                <span class="rc-stats">25 min · Keeps 7 days</span>
-              </div>
-              <h3>Walnut Espresso Brittle Toffee</h3>
-              <p>Amber brown-sugar toffee folded with toasted walnuts, melted bittersweet chocolate, and crisp flaky salt shards.</p>
+          <article class="recipe-card" data-tags="fruit onebowl" onclick="openRecipe('tart')">
+            <img src="https://substackcdn.com/image/fetch/$s_!1ETU!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.5:0.6987!/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3b4a80c3-5dc1-498b-b905-970eb5ab6d3a_3024x4032.jpeg" alt="Apple Frangipane Tart" />
+            <div class="rc-top-pills">
+              <span class="rc-glass-pill">35 min · Puff pastry</span>
+              <span class="rc-glass-pill">Nov 24</span>
             </div>
-            <div class="rc-actions">
-              <button class="open-card-btn" onclick="openRecipe('toffee')">Open Recipe Card (Cups/g) &rarr;</button>
-              <a class="mono" href="https://yossyarefi.substack.com/p/cookies-cookies-cookies-2026" target="_blank" rel="noopener">Read Free</a>
-            </div>
-          </article>
-
-          <article class="recipe-card" data-tags="fruit onebowl">
-            <div>
-              <div class="rc-meta-row">
-                <span class="rc-chip">Newsletter · Nov 24</span>
-                <span class="rc-stats">35 min bake · Shortcut</span>
-              </div>
+            <div class="rc-scrim">
               <h3>Apple Frangipane Tart</h3>
-              <p>Spiced brown-sugar apples and roasted hazelnut frangipane inside store-bought puff pastry, finished with warm glaze.</p>
-            </div>
-            <div class="rc-actions">
-              <button class="open-card-btn" onclick="openRecipe('tart')">Open Recipe Card &rarr;</button>
-              <a class="mono" href="https://yossyarefi.substack.com/p/apple-frangipane-tart" target="_blank" rel="noopener">Substack</a>
+              <div class="rc-subline">
+                <span>Hazelnut filling + cardamom glaze</span>
+                <span class="rc-cta-dot">Open card &rarr;</span>
+              </div>
             </div>
           </article>
 
-          <article class="recipe-card" data-tags="fruit onebowl">
-            <div>
-              <div class="rc-meta-row">
-                <span class="rc-chip">2026 Biscuit · Feb 2</span>
-                <span class="rc-stats">40 min · No cutout mess</span>
-              </div>
-              <h3>Meyer Lemon &amp; Apricot Jammers</h3>
-              <p>Crisp-edged tender buttermilk biscuits punched in the center and baked around jewel-like fruit jam pools.</p>
+          <article class="recipe-card" data-tags="fruit onebowl" onclick="openRecipe('jammers')">
+            <img src="https://substackcdn.com/image/fetch/$s_!H3Fg!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb9c41e5f-1282-42e7-9758-461fc43ab8dc_4032x3024.heic" alt="Meyer Lemon and Apricot Jammers" />
+            <div class="rc-top-pills">
+              <span class="rc-glass-pill">40 min · Biscuit</span>
+              <span class="rc-glass-pill">Winter</span>
             </div>
-            <div class="rc-actions">
-              <button class="open-card-btn" onclick="openRecipe('jammers')">Open Recipe Card &rarr;</button>
-              <a class="mono" href="https://yossyarefi.substack.com/p/meyer-lemon-and-apricot-jammers" target="_blank" rel="noopener">Substack</a>
+            <div class="rc-scrim">
+              <h3>Meyer Lemon Jammers</h3>
+              <div class="rc-subline">
+                <span>Crisp buttermilk biscuit + jam</span>
+                <span class="rc-cta-dot">Open card &rarr;</span>
+              </div>
             </div>
           </article>
 
-          <article class="recipe-card" data-tags="cookie2026">
-            <div>
-              <div class="rc-meta-row">
-                <span class="rc-chip paid">2026 Cookie eBook</span>
-                <span class="rc-stats">Make-ahead dough</span>
-              </div>
-              <h3>Malted Brown Butter Jam Sandwiches</h3>
-              <p>Toasted milk solids and malted milk powder turn holiday jam sandwiches rich enough to get better by day three.</p>
+          <article class="recipe-card" data-tags="onebowl cookie2026" onclick="openRecipe('toffee')">
+            <img src="https://substackcdn.com/image/fetch/$s_!FDlT!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.5:0.5173!/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F93ee3d5c-537e-4a46-b6f6-813cf7f757ef_1275x1650.jpeg" alt="Cookies, Cookies, Cookies 2026 eBook" />
+            <div class="rc-top-pills">
+              <span class="rc-glass-pill">25 min · Free bonus</span>
+              <span class="rc-glass-pill accent">2026 eBook</span>
             </div>
-            <div class="rc-actions">
-              <a class="open-card-btn" href="https://yossyarefi.substack.com/p/cookies-cookies-cookies-2026" target="_blank" rel="noopener">Unlock 2026 eBook &rarr;</a>
-              <span class="mono">$5/mo Sub</span>
+            <div class="rc-scrim">
+              <h3>Walnut Espresso Toffee</h3>
+              <div class="rc-subline">
+                <span>Cookies, Cookies, Cookies 2026</span>
+                <span class="rc-cta-dot">Cups / g &rarr;</span>
+              </div>
             </div>
           </article>
 
-          <article class="recipe-card" data-tags="cookie2026">
-            <div>
-              <div class="rc-meta-row">
-                <span class="rc-chip paid">2026 Cookie eBook</span>
-                <span class="rc-stats">Keeps 7 days</span>
-              </div>
-              <h3>Spiced Iced Oatmeal Slices</h3>
-              <p>Caramelized crisp oatmeal rounds brushed with dark espresso-cinnamon glaze—Yossy's 2026 cookie box sleeper pick.</p>
+          <article class="recipe-card" data-tags="cookie2026" onclick="window.open('https://www.apt2bbakingco.com/home/walnutlinzercookies','_blank')">
+            <img src="https://static1.squarespace.com/static/53617643e4b055c269c3e865/t/5c1661560e2e72b118597bad/1544970596654/walnut+linzer+cookies+%7C+apt+2b+baking+co?format=1500w" alt="Walnut Linzer Cookies" />
+            <div class="rc-top-pills">
+              <span class="rc-glass-pill">Make-ahead dough</span>
+              <span class="rc-glass-pill">Holiday</span>
             </div>
-            <div class="rc-actions">
-              <a class="open-card-btn" href="https://yossyarefi.substack.com/p/cookies-cookies-cookies-2026" target="_blank" rel="noopener">Unlock 2026 eBook &rarr;</a>
-              <span class="mono">$5/mo Sub</span>
+            <div class="rc-scrim">
+              <h3>Walnut Linzer Jam Cookies</h3>
+              <div class="rc-subline">
+                <span>Toasted walnut + fig jam</span>
+                <span class="rc-cta-dot">View recipe &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-tags="cookie2026 onebowl" onclick="window.open('https://www.apt2bbakingco.com/home/chocolate-mousse-tart-with-browned-butter-oat-crust-raaka-baking-chocolate','_blank')">
+            <img src="https://static1.squarespace.com/static/53617643e4b055c269c3e865/t/5f5fb1d94a39db7cf9edcd98/1600106988575/202009_Raaka_YossyArefi4216.jpg?format=1500w" alt="Chocolate Mousse Tart" />
+            <div class="rc-top-pills">
+              <span class="rc-glass-pill">Pat-in-pan crust</span>
+              <span class="rc-glass-pill">GF Option</span>
+            </div>
+            <div class="rc-scrim">
+              <h3>Chocolate Mousse Oat Tart</h3>
+              <div class="rc-subline">
+                <span>Brown butter crust + whipped cream</span>
+                <span class="rc-cta-dot">View recipe &rarr;</span>
+              </div>
             </div>
           </article>
         </div>
@@ -1073,7 +1084,7 @@
           <div>
             <span class="mono" style="color: #E79B88;">Have a Little Something · Substack</span>
             <h3>Weekly cozy baking without a sink full of dishes.</h3>
-            <p>A zero-guilt newsletter tested in a dishwasher-free Brooklyn kitchen. Unpaid subscribers get 1 full recipe monthly plus book news; paid members unlock all 4 monthly recipes and seasonal cookie PDFs.</p>
+            <p>1 free recipe every month, or upgrade for all 4 monthly recipes plus seasonal holiday cookie PDFs.</p>
           </div>
           <div class="tier-box">
             <div style="display:flex; justify-content:space-between; align-items:baseline;">
@@ -1081,9 +1092,9 @@
               <span class="mono" style="color:#E79B88;">$5/mo or $50/yr</span>
             </div>
             <ul>
-              <li>4 tested seasonal recipes every single month</li>
+              <li>4 tested seasonal recipes every month</li>
               <li>Instant download: <em>Cookies, Cookies, Cookies 2026</em></li>
-              <li>Holiday cooking hotline + subscriber kitchen Q&amp;As</li>
+              <li>Holiday cooking hotline &amp; subscriber chats</li>
             </ul>
             <a href="https://yossyarefi.substack.com/subscribe" target="_blank" rel="noopener" class="btn btn-accent" style="width:100%;">Join on Substack &rarr;</a>
           </div>
@@ -1099,7 +1110,7 @@
             <span class="mono">[ 02 · Books &amp; Card Objects ]</span>
             <h2>Every title from <span class="serif-it">2016 to today.</span></h2>
           </div>
-          <p>Clean HTTPS bibliography replacing broken HTTP blog pages—every book and card deck linked straight to official retailers.</p>
+          <p>Clean HTTPS bibliography replacing old HTTP blog links, with every book and card deck linked to retailers.</p>
         </div>
 
         <div class="books-grid">
