@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Yossy Arefi — Recipes, Cookbooks &amp; Have a Little Something</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #F2ECE2;
+      --card: #FFFFFF;
+      --obsidian: #151210;
+      --ink: #181411;
+      --muted: #6A5F57;
+      --accent: #A53F2B;
+      --accent-soft: #F3E1DA;
+      --border: rgba(24, 20, 17, 0.09);
+      --shadow-card: 0 22px 48px rgba(24, 20, 17, 0.13), 0 4px 12px rgba(24, 20, 17, 0.06);
+      --shadow-soft: 0 10px 30px rgba(24, 20, 17, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle warm linen paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.028;
+      background-image: radial-gradient(#181411 0.6px, transparent 0.6px);
+      background-size: 16px 16px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .serif-it {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    /* Floating Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 247, 242, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 26px;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(24, 20, 17, 0.045);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+    .nav-links a:hover {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark { background: var(--obsidian); color: #FAF7F2; }
+    .btn-dark:hover { background: #2D2621; box-shadow: 0 10px 24px rgba(24,20,17,0.18); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: #8E3422; box-shadow: 0 10px 24px rgba(165,63,43,0.28); }
+    .btn-ghost { background: transparent; border-color: rgba(24,20,17,0.18); color: var(--ink); }
+    .btn-ghost:hover { background: var(--surface); }
+
+    /* Centered Editorial Fanned Hero */
+    .hero {
+      padding: 36px 0 46px;
+      text-align: center;
+    }
+    .hero-kicker {
+      margin-bottom: 10px;
+      display: block;
+    }
+    .hero h1 {
+      margin: 0 auto 12px;
+      max-width: 780px;
+      font-size: clamp(36px, 5.2vw, 66px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.01;
+    }
+    .hero h1 .serif-it {
+      font-size: clamp(41px, 5.8vw, 74px);
+      color: var(--accent);
+      font-weight: 400;
+      padding-left: 4px;
+    }
+    .hero-lead {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Fanned 5-Card Tactile Deck (Pallet Ross + Apple Invites Fusion) */
+    .deck-stage {
+      position: relative;
+      margin: 8px auto 26px;
+      padding: 16px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .deck-arc {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 100%;
+      max-width: 1020px;
+    }
+    .fan-card {
+      position: relative;
+      width: 210px;
+      height: 292px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #231D19;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow-card);
+      flex: 0 0 auto;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s, box-shadow 0.3s ease;
+      text-align: left;
+    }
+    .fan-card + .fan-card {
+      margin-left: -34px;
+    }
+    .fan-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fan-card.c1 { transform: rotate(-9deg) translateY(22px); z-index: 1; }
+    .fan-card.c2 { transform: rotate(-4.5deg) translateY(8px); z-index: 2; }
+    .fan-card.c3 { transform: rotate(0deg) translateY(-6px) scale(1.06); z-index: 5; width: 228px; height: 316px; }
+    .fan-card.c4 { transform: rotate(4.5deg) translateY(8px); z-index: 2; }
+    .fan-card.c5 { transform: rotate(9deg) translateY(22px); z-index: 1; }
+
+    .fan-card:hover {
+      transform: translateY(-16px) scale(1.06) rotate(0deg);
+      z-index: 10;
+      box-shadow: 0 28px 60px rgba(24, 20, 17, 0.24);
+    }
+
+    /* Apple Invites Frosted Bottom Scrim */
+    .fan-glass {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 36px 14px 14px;
+      background: linear-gradient(to top, rgba(20, 16, 13, 0.90) 0%, rgba(20, 16, 13, 0.56) 55%, rgba(20, 16, 13, 0) 100%);
+      color: #FFFFFF;
+    }
+    .fan-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .fan-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 21px;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .fan-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+    }
+
+    /* Textured Recipe Card #5 inside Deck (Holiday 2026 Cookie Card Preview) */
+    .fan-card.recipe-card-hero {
+      background: linear-gradient(155deg, #FBF4EB 0%, #EFE2D2 100%);
+      border: 1px solid rgba(24, 20, 17, 0.14);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ink);
+    }
+    .fan-card.recipe-card-hero .rc-lines {
+      border-top: 1px dashed rgba(24, 20, 17, 0.22);
+      padding-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .hero-press {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 26px;
+    }
+    .press-names {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 26px;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 19px;
+      color: #4D433C;
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .sec-head h2 {
+      margin: 6px 0 0;
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    .sec-head h2 .serif-it {
+      font-size: clamp(35px, 4vw, 50px);
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .sec-head p {
+      margin: 0;
+      max-width: 400px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Section 01: Kitchen Recipe Finder */
+    .kitchen-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill-btn.active {
+      background: var(--obsidian);
+      color: #FAF7F2;
+      border-color: var(--obsidian);
+    }
+    .search-input {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 20, 17, 0.16);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      min-width: 245px;
+      color: var(--ink);
+    }
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .recipe-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(24, 20, 17, 0.1);
+    }
+    .rc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rc-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .rc-chip.paid {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .rc-stats {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .recipe-card h3 {
+      margin: 10px 0 6px;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 25px;
+      line-height: 1.08;
+      font-weight: 400;
+    }
+    .recipe-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .rc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .open-card-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .open-card-btn:hover { text-decoration: underline; }
+
+    /* Section 02: Complete Books Shelf */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease;
+    }
+    .book-card:hover { transform: translateY(-4px); }
+    .book-mat {
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      background: var(--surface);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .book-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(24, 20, 17, 0.16));
+      border-radius: 4px;
+    }
+    .book-card h3 {
+      margin: 4px 0 6px;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.08;
+    }
+    .book-card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .book-cta {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .book-cta:hover { color: var(--accent); }
+
+    /* Obsidian Substack Tray */
+    .club-tray {
+      background: var(--obsidian);
+      color: #FAF7F2;
+      border-radius: 28px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      margin-top: 52px;
+      box-shadow: var(--shadow-card);
+    }
+    .club-tray h3 {
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+    }
+    .club-tray p {
+      margin: 0;
+      color: rgba(250, 247, 242, 0.76);
+      font-size: 14.5px;
+      max-width: 480px;
+    }
+    .tier-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .tier-box ul {
+      margin: 14px 0 18px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: rgba(250, 247, 242, 0.86);
+    }
+    .tier-box li { margin-bottom: 6px; }
+
+    /* Section 03: Studio Photo + Brand/Print Structured Portal */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .portrait-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 460px;
+      background: #2C241E;
+      box-shadow: var(--shadow-card);
+    }
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+    .portrait-scrim {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 48px 24px 22px;
+      background: linear-gradient(to top, rgba(21, 18, 16, 0.92) 0%, rgba(21, 18, 16, 0.55) 55%, rgba(21, 18, 16, 0) 100%);
+      color: #FFFFFF;
+    }
+    .portrait-scrim h3 {
+      margin: 4px 0 4px;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 28px;
+      font-weight: 400;
+    }
+    .portrait-scrim p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.80);
+    }
+
+    .intake-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      margin: 14px 0 18px;
+    }
+    .mode-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(24, 20, 17, 0.16);
+      background: #FCFBF8;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .form-ok {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #E8F4EA;
+      color: #1B5E20;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Interactive Kitchen Mode Recipe Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(21, 18, 16, 0.62);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FAF6F0;
+      border: 1px solid rgba(24, 20, 17, 0.14);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.28);
+      text-align: left;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-close {
+      background: var(--surface);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .unit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .unit-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .unit-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .unit-btn.active {
+      background: var(--obsidian);
+      color: #FFFFFF;
+    }
+    .ing-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .ing-list li {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ing-list li:last-child { border-bottom: none; }
+    .ing-list li.checked {
+      text-decoration: line-through;
+      color: var(--muted);
+      background: #FAF8F5;
+    }
+    .check-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(24, 20, 17, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .ing-list li.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .books-grid, .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .club-tray, .studio-grid { grid-template-columns: 1fr; }
+      .portrait-card { min-height: 360px; }
+      .fan-card { width: 158px; height: 222px; }
+      .fan-card.c3 { width: 176px; height: 248px; }
+      .fan-card + .fan-card { margin-left: -46px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .brand-tag { display: none; }
+      .hero { padding: 20px 0 32px; }
+      .hero h1 { font-size: 35px; margin-bottom: 10px; }
+      .hero h1 .serif-it { font-size: 40px; }
+      .hero-lead { font-size: 14.5px; margin-bottom: 12px; }
+
+      /* Mobile Horizontal Snap Fan so Hero visual fits right inside 390x844 above the fold */
+      .deck-stage {
+        margin: 4px -18px 18px;
+        padding: 12px 18px 14px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .deck-stage::-webkit-scrollbar { display: none; }
+      .deck-arc {
+        width: max-content;
+        justify-content: flex-start;
+        gap: 12px;
+        padding-right: 18px;
+      }
+      .fan-card, .fan-card.c3 {
+        width: 196px;
+        height: 266px;
+        transform: none !important;
+        margin-left: 0 !important;
+        scroll-snap-align: center;
+      }
+      .fan-card.c1 { order: 2; }
+      .fan-card.c2 { order: 3; }
+      .fan-card.c3 { order: 1; } /* Cookie Box Hero Card leads first on mobile */
+      .fan-card.c4 { order: 4; }
+      .fan-card.c5 { order: 5; }
+
+      .books-grid, .recipe-grid, .form-2col { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+      .club-tray { padding: 24px 20px; }
+      .intake-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        Yossy Arefi
+        <span class="brand-tag">Apt. 2B · Brooklyn</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#kitchen">Kitchen Finder</a>
+        <a href="#books">Books &amp; Box</a>
+        <a href="#studio">Studio &amp; Prints</a>
+      </nav>
+      <a href="https://yossyarefi.substack.com/subscribe" target="_blank" rel="noopener" class="btn btn-dark" style="padding: 9px 16px; font-size: 13px;">Join Substack</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="mono hero-kicker">[ Have a Little Something · 13K+ Bakers ]</span>
+        <h1>Recipes &amp; cookbooks for <span class="serif-it">people who love to eat.</span></h1>
+        <p class="hero-lead">
+          Brooklyn author &amp; food photographer Yossy Arefi. One-bowl baking, 50 laminated cookie cards, and weekly kitchen notes all under one roof.
+        </p>
+
+        <!-- Fanned 5-Card Tactile Deck (First on Mobile, Fanned on Desktop) -->
+        <div class="deck-stage">
+          <div class="deck-arc">
+            <article class="fan-card c1" onclick="window.open('https://www.penguinrandomhouse.com/books/249563/sweeter-off-the-vine-by-yossy-arefi/','_blank')">
+              <img src="https://images.penguinrandomhouse.com/cover/9781607748588" alt="Sweeter off the Vine" />
+              <div class="fan-glass">
+                <span class="fan-badge">2016 Book</span>
+                <h3 class="fan-title">Sweeter off the Vine</h3>
+                <div class="fan-sub">Seasonal fruit desserts</div>
+              </div>
+            </article>
+
+            <article class="fan-card c2" onclick="window.open('https://www.penguinrandomhouse.com/books/646634/snacking-cakes-by-yossy-arefi/','_blank')">
+              <img src="https://images.penguinrandomhouse.com/cover/9780593139660" alt="Snacking Cakes" />
+              <div class="fan-glass">
+                <span class="fan-badge">IACP Award Winner</span>
+                <h3 class="fan-title">Snacking Cakes</h3>
+                <div class="fan-sub">One-bowl single-layer</div>
+              </div>
+            </article>
+
+            <article class="fan-card c3" onclick="openRecipe('pie')">
+              <img src="https://images.penguinrandomhouse.com/cover/9798217035694" alt="The Cookie Box" />
+              <div class="fan-glass">
+                <span class="fan-badge">Out Now · 50 Cards</span>
+                <h3 class="fan-title">The Cookie Box</h3>
+                <div class="fan-sub">Tap to preview recipe card &rarr;</div>
+              </div>
+            </article>
+
+            <article class="fan-card c4" onclick="window.open('https://www.penguinrandomhouse.com/books/712430/snacking-bakes-by-yossy-arefi/','_blank')">
+              <img src="https://images.penguinrandomhouse.com/cover/9780593579176" alt="Snacking Bakes" />
+              <div class="fan-glass">
+                <span class="fan-badge">2023 Book</span>
+                <h3 class="fan-title">Snacking Bakes</h3>
+                <div class="fan-sub">50+ cookies &amp; bars</div>
+              </div>
+            </article>
+
+            <article class="fan-card c5 recipe-card-hero" onclick="openRecipe('toffee')">
+              <div>
+                <span class="mono" style="color:var(--accent);">Dec 11 · Bonus Recipe</span>
+                <h3 class="fan-title" style="font-size:24px; color:var(--ink); margin-top:8px;">Walnut Espresso Toffee</h3>
+                <p style="font-size:12px; color:var(--muted); margin:6px 0 0;">From <em>Cookies, Cookies, Cookies 2026</em> (Substack eBook)</p>
+              </div>
+              <div class="rc-lines">
+                <strong>290&deg;F</strong> brown butter &amp; flaky salt<br/>
+                Tap to open kitchen card &rarr;
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#kitchen" class="btn btn-accent">Find Tonight's Recipe</a>
+          <a href="#studio" class="btn btn-ghost">Styling, Brands &amp; Prints</a>
+        </div>
+
+        <div class="hero-press">
+          <span class="mono">Published &amp; Featured In</span>
+          <div class="press-names">
+            <span>The New York Times</span>
+            <span>Bon Appetit</span>
+            <span>Martha Stewart</span>
+            <span>Food52</span>
+            <span>Better Homes &amp; Gardens</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: True Culinary Kitchen Finder UX -->
+    <section id="kitchen" class="kitchen-band">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="mono">[ 01 · Kitchen Index &amp; Substack ]</span>
+            <h2>Pick what fits your <span class="serif-it">kitchen mood.</span></h2>
+          </div>
+          <p>Tap any card to open a wipe-clean <strong>Kitchen Recipe Card</strong> with live Cups / Grams switching and check-off ingredients.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-pills">
+            <button class="pill-btn active" data-filter="all">All (6)</button>
+            <button class="pill-btn" data-filter="onebowl">1-Bowl / Low-Dish</button>
+            <button class="pill-btn" data-filter="cookie2026">2026 Cookie eBook</button>
+            <button class="pill-btn" data-filter="fruit">Fruit &amp; Citrus</button>
+          </div>
+          <input id="searchBox" class="search-input" type="search" placeholder="Search cardamom, puff pastry, meyer lemon..." aria-label="Search recipes" />
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid">
+          <article class="recipe-card" data-tags="onebowl fruit">
+            <div>
+              <div class="rc-meta-row">
+                <span class="rc-chip paid">Subscriber Favorite · Nov 12</span>
+                <span class="rc-stats">45 min · 1 bowl</span>
+              </div>
+              <h3>Creamy Meyer Lemon &amp; Grapefruit Pie</h3>
+              <p>Tart pink grapefruit and floral Meyer lemon custard in a baked graham crust topped with cold mascarpone cream.</p>
+            </div>
+            <div class="rc-actions">
+              <button class="open-card-btn" onclick="openRecipe('pie')">Open Recipe Card (Cups/g) &rarr;</button>
+              <a class="mono" href="https://yossyarefi.substack.com/p/creamy-meyer-lemon-and-grapefruit" target="_blank" rel="noopener">Substack</a>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-tags="onebowl cookie2026">
+            <div>
+              <div class="rc-meta-row">
+                <span class="rc-chip">Free Bonus · Dec 11</span>
+                <span class="rc-stats">25 min · Keeps 7 days</span>
+              </div>
+              <h3>Walnut Espresso Brittle Toffee</h3>
+              <p>Amber brown-sugar toffee folded with toasted walnuts, melted bittersweet chocolate, and crisp flaky salt shards.</p>
+            </div>
+            <div class="rc-actions">
+              <button class="open-card-btn" onclick="openRecipe('toffee')">Open Recipe Card (Cups/g) &rarr;</button>
+              <a class="mono" href="https://yossyarefi.substack.com/p/cookies-cookies-cookies-2026" target="_blank" rel="noopener">Read Free</a>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-tags="fruit onebowl">
+            <div>
+              <div class="rc-meta-row">
+                <span class="rc-chip">Newsletter · Nov 24</span>
+                <span class="rc-stats">35 min bake · Shortcut</span>
+              </div>
+              <h3>Apple Frangipane Tart</h3>
+              <p>Spiced brown-sugar apples and roasted hazelnut frangipane inside store-bought puff pastry, finished with warm glaze.</p>
+            </div>
+            <div class="rc-actions">
+              <button class="open-card-btn" onclick="openRecipe('tart')">Open Recipe Card &rarr;</button>
+              <a class="mono" href="https://yossyarefi.substack.com/p/apple-frangipane-tart" target="_blank" rel="noopener">Substack</a>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-tags="fruit onebowl">
+            <div>
+              <div class="rc-meta-row">
+                <span class="rc-chip">2026 Biscuit · Feb 2</span>
+                <span class="rc-stats">40 min · No cutout mess</span>
+              </div>
+              <h3>Meyer Lemon &amp; Apricot Jammers</h3>
+              <p>Crisp-edged tender buttermilk biscuits punched in the center and baked around jewel-like fruit jam pools.</p>
+            </div>
+            <div class="rc-actions">
+              <button class="open-card-btn" onclick="openRecipe('jammers')">Open Recipe Card &rarr;</button>
+              <a class="mono" href="https://yossyarefi.substack.com/p/meyer-lemon-and-apricot-jammers" target="_blank" rel="noopener">Substack</a>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-tags="cookie2026">
+            <div>
+              <div class="rc-meta-row">
+                <span class="rc-chip paid">2026 Cookie eBook</span>
+                <span class="rc-stats">Make-ahead dough</span>
+              </div>
+              <h3>Malted Brown Butter Jam Sandwiches</h3>
+              <p>Toasted milk solids and malted milk powder turn holiday jam sandwiches rich enough to get better by day three.</p>
+            </div>
+            <div class="rc-actions">
+              <a class="open-card-btn" href="https://yossyarefi.substack.com/p/cookies-cookies-cookies-2026" target="_blank" rel="noopener">Unlock 2026 eBook &rarr;</a>
+              <span class="mono">$5/mo Sub</span>
+            </div>
+          </article>
+
+          <article class="recipe-card" data-tags="cookie2026">
+            <div>
+              <div class="rc-meta-row">
+                <span class="rc-chip paid">2026 Cookie eBook</span>
+                <span class="rc-stats">Keeps 7 days</span>
+              </div>
+              <h3>Spiced Iced Oatmeal Slices</h3>
+              <p>Caramelized crisp oatmeal rounds brushed with dark espresso-cinnamon glaze—Yossy's 2026 cookie box sleeper pick.</p>
+            </div>
+            <div class="rc-actions">
+              <a class="open-card-btn" href="https://yossyarefi.substack.com/p/cookies-cookies-cookies-2026" target="_blank" rel="noopener">Unlock 2026 eBook &rarr;</a>
+              <span class="mono">$5/mo Sub</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Obsidian Substack Box -->
+        <div class="club-tray">
+          <div>
+            <span class="mono" style="color: #E79B88;">Have a Little Something · Substack</span>
+            <h3>Weekly cozy baking without a sink full of dishes.</h3>
+            <p>A zero-guilt newsletter tested in a dishwasher-free Brooklyn kitchen. Unpaid subscribers get 1 full recipe monthly plus book news; paid members unlock all 4 monthly recipes and seasonal cookie PDFs.</p>
+          </div>
+          <div class="tier-box">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <strong>Paid Kitchen Pass</strong>
+              <span class="mono" style="color:#E79B88;">$5/mo or $50/yr</span>
+            </div>
+            <ul>
+              <li>4 tested seasonal recipes every single month</li>
+              <li>Instant download: <em>Cookies, Cookies, Cookies 2026</em></li>
+              <li>Holiday cooking hotline + subscriber kitchen Q&amp;As</li>
+            </ul>
+            <a href="https://yossyarefi.substack.com/subscribe" target="_blank" rel="noopener" class="btn btn-accent" style="width:100%;">Join on Substack &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Books Catalog -->
+    <section id="books">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="mono">[ 02 · Books &amp; Card Objects ]</span>
+            <h2>Every title from <span class="serif-it">2016 to today.</span></h2>
+          </div>
+          <p>Clean HTTPS bibliography replacing broken HTTP blog pages—every book and card deck linked straight to official retailers.</p>
+        </div>
+
+        <div class="books-grid">
+          <article class="book-card">
+            <div class="book-mat">
+              <img src="https://images.penguinrandomhouse.com/cover/9798217035694" alt="The Cookie Box" />
+            </div>
+            <span class="mono" style="color:var(--accent);">Oct 2026 · 50 Card Deck</span>
+            <h3>The Cookie Box</h3>
+            <p>Giftable wipe-clean recipe cards photographed one by one in Brooklyn, including 15+ brand-new cookie recipes.</p>
+            <a class="book-cta" href="https://www.penguinrandomhouse.com/books/816736/the-cookie-box-recipe-cards-by-yossy-arefi/" target="_blank" rel="noopener">
+              <span>Order at PRH</span><span>&rarr;</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <div class="book-mat">
+              <img src="https://images.penguinrandomhouse.com/cover/9780593579176" alt="Snacking Bakes" />
+            </div>
+            <span class="mono" style="color:var(--accent);">Nov 2023 · Hardcover</span>
+            <h3>Snacking Bakes</h3>
+            <p>Over 50 effortless cookies, brownies, bars, and puddings stirred together fast for sweet cravings any night.</p>
+            <a class="book-cta" href="https://www.penguinrandomhouse.com/books/712430/snacking-bakes-by-yossy-arefi/" target="_blank" rel="noopener">
+              <span>Order Hardcover</span><span>&rarr;</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <div class="book-mat">
+              <img src="https://images.penguinrandomhouse.com/cover/9780593139660" alt="Snacking Cakes" />
+            </div>
+            <span class="mono" style="color:var(--accent);">Oct 2020 · IACP Winner</span>
+            <h3>Snacking Cakes</h3>
+            <p>2021 IACP Cookbook Award Winner. Fifty single-layer cakes made in one bowl with basic pans you already own.</p>
+            <a class="book-cta" href="https://www.penguinrandomhouse.com/books/646634/snacking-cakes-by-yossy-arefi/" target="_blank" rel="noopener">
+              <span>Order Hardcover</span><span>&rarr;</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <div class="book-mat">
+              <img src="https://images.penguinrandomhouse.com/cover/9781607748588" alt="Sweeter off the Vine" />
+            </div>
+            <span class="mono" style="color:var(--accent);">Mar 2016 · Ten Speed Press</span>
+            <h3>Sweeter off the Vine</h3>
+            <p>Heirloom fruit desserts pairing berries, stone fruit, and winter citrus with saffron, rose, and rye flours.</p>
+            <a class="book-cta" href="https://www.penguinrandomhouse.com/books/249563/sweeter-off-the-vine-by-yossy-arefi/" target="_blank" rel="noopener">
+              <span>Order Hardcover</span><span>&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Studio Photography, Prints & Direct Brand Intake -->
+    <section id="studio" style="padding-top: 12px;">
+      <div class="container studio-grid">
+        <div class="portrait-card">
+          <img src="https://images.squarespace-cdn.com/content/v1/53617643e4b055c269c3e865/1402160551333-QMF9OLIQ2IO451EA4526/image-asset.jpeg" alt="Yossy Arefi Kitchen Studio Photography" />
+          <div class="portrait-scrim">
+            <span class="mono" style="color:#E79B88;">Brooklyn Studio · Digital &amp; 35mm Film</span>
+            <h3>Food Styling, Brand Campaigns &amp; Prints</h3>
+            <p>Replacing manual Gmail ping-pong with one clean brief for cookbooks, culinary brands, and signed archival prints.</p>
+          </div>
+        </div>
+
+        <div class="intake-card">
+          <div>
+            <span class="mono">[ 03 · Studio Intake ]</span>
+            <h2 style="margin:6px 0 4px; font-size:30px; letter-spacing:-0.035em;">Work together or request a print</h2>
+            <p style="margin:0; font-size:13.5px; color:var(--muted);">Pick your inquiry lane below—pre-wired for direct inbox routing with zero lost threads.</p>
+
+            <div class="mode-switch">
+              <button class="mode-btn active" type="button" onclick="setMode('brand', this)">Brand / Photo Shoot</button>
+              <button class="mode-btn" type="button" onclick="setMode('print', this)">Fine-Art Print Order</button>
+            </div>
+
+            <form id="intakeForm">
+              <div class="form-2col">
+                <div class="field">
+                  <label for="fName">Name</label>
+                  <input id="fName" type="text" placeholder="Alex Rivera" required />
+                </div>
+                <div class="field">
+                  <label for="fEmail">Email</label>
+                  <input id="fEmail" type="email" placeholder="alex@company.com" required />
+                </div>
+              </div>
+
+              <div class="field" id="brandField">
+                <label for="fScope">Campaign Scope</label>
+                <select id="fScope">
+                  <option>Recipe Development + Studio Photography</option>
+                  <option>Sponsored Issue on Have a Little Something</option>
+                  <option>Cookbook / Editorial Food Styling</option>
+                  <option>Press, Event or Podcast Request</option>
+                </select>
+              </div>
+
+              <div class="field" id="printField" style="display:none;">
+                <label for="fPrint">Print Size &amp; Edition</label>
+                <select id="fPrint">
+                  <option>8x10 Archival Matte Print (Specify photo below)</option>
+                  <option>11x14 Archival Print (Signed)</option>
+                  <option>16x20 Exhibition Print (Custom quote)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="fNotes" id="notesLabel">Deliverables &amp; Shoot Window</label>
+                <textarea id="fNotes" placeholder="Share timeline, deliverables, or recipe concept..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-dark" style="width:100%;" id="submitBtn">Send Brand Brief &rarr;</button>
+              <div id="formOk" class="form-ok">Brief validated cleanly. Ready to connect straight to your inbox via Formspree / Tally in launch build.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Yossy Arefi · Brooklyn, NY</div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="https://yossyarefi.substack.com" target="_blank" rel="noopener">Substack</a>
+        <a href="https://www.penguinrandomhouse.com/authors/259415/yossy-arefi/" target="_blank" rel="noopener">Penguin Random House</a>
+        <a href="#kitchen">Kitchen Index</a>
+        <a href="#studio">Prints &amp; Styling</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Kitchen Recipe Card Modal -->
+  <div class="modal-backdrop" id="recipeModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="mono" id="mTag" style="color:var(--accent);"></span>
+          <h3 id="mTitle" style="font-family:'Instrument Serif', Georgia, serif; font-size:32px; margin:4px 0 0; line-height:1.06; font-weight:400;"></h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close recipe card">&times;</button>
+      </div>
+
+      <div class="unit-bar">
+        <span class="mono" id="mSpecs"></span>
+        <div class="unit-toggle" id="unitToggle">
+          <button class="unit-btn active" onclick="setUnits('us', this)">US Cups / Tbsp</button>
+          <button class="unit-btn" onclick="setUnits('metric', this)">Metric (Grams)</button>
+        </div>
+      </div>
+
+      <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">Tap any ingredient to check it off while mixing:</p>
+      <ul class="ing-list" id="mIngs"></ul>
+
+      <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:16px;">
+        <span class="mono">Quick Method</span>
+        <p id="mMethod" style="margin:6px 0 0; font-size:13.5px; color:var(--ink); line-height:1.55;"></p>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <a id="mLink" href="#" target="_blank" rel="noopener" class="btn btn-accent">Open Full Substack Issue &rarr;</a>
+        <button class="btn btn-ghost" onclick="closeModal()">Back to Index</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RECIPES = {
+      pie: {
+        tag: "Have a Little Something · Nov 12",
+        title: "Creamy Meyer Lemon & Grapefruit Pie",
+        specs: "45 min prep · 350°F bake · 9-inch pie",
+        link: "https://yossyarefi.substack.com/p/creamy-meyer-lemon-and-grapefruit",
+        method: "Bake the pressed graham crust at 350°F for 8 minutes until golden and cool slightly. Zest 1 grapefruit + 2 Meyer lemons into a large bowl, whisk in 3/4 cup fresh juice, egg yolks, condensed milk, and kosher salt. Pour into crust and bake until just set; chill completely before topping with softly whipped mascarpone cream.",
+        us: [
+          "1 1/2 cups graham cracker crumbs (about 11 sheets)",
+          "6 tbsp unsalted butter, melted + 2 tbsp sugar + 1/2 tsp kosher salt",
+          "1 large pink grapefruit + 2 Meyer lemons (3/4 cup total juice + zest)",
+          "5 large egg yolks + one 14-oz can sweetened condensed milk",
+          "8 oz cold mascarpone + 1 cup heavy cream + 2 tbsp sugar"
+        ],
+        metric: [
+          "177 g graham cracker crumbs",
+          "85 g unsalted butter, melted + 25 g sugar + 2 g kosher salt",
+          "1 large pink grapefruit + 2 Meyer lemons (175 ml juice + zest)",
+          "90 g egg yolks (5 large) + 396 g sweetened condensed milk",
+          "225 g cold mascarpone + 240 ml heavy cream + 25 g sugar"
+        ]
+      },
+      toffee: {
+        tag: "Cookies, Cookies, Cookies 2026 · Dec 11 Bonus",
+        title: "Walnut Espresso Brittle Toffee",
+        specs: "25 min · 290°F candy stage · Keeps 7 days",
+        link: "https://yossyarefi.substack.com/p/cookies-cookies-cookies-2026",
+        method: "Melt butter with brown sugar, granulated sugar, espresso powder, molasses, water, and salt in a heavy pot over medium heat. Clip a thermometer and cook to 290°F. Stir in chopped toasted walnuts, pour thin onto parchment, scatter bittersweet chocolate over top to melt and spread, sprinkle flaky salt, chill firm and shatter into shards.",
+        us: [
+          "2 cups toasted walnuts, finely chopped (reserve 1/2 cup for garnish)",
+          "Unsalted butter, brown sugar & granulated sugar base + molasses",
+          "1 tsp instant espresso powder + kosher salt",
+          "Chopped bittersweet chocolate + flaky sea salt for topping"
+        ],
+        metric: [
+          "220 g toasted walnuts, finely chopped (reserve 55 g for garnish)",
+          "1-pot caramel base cooked precisely to 143°C (290°F)",
+          "2 g espresso powder + kosher salt",
+          "170 g bittersweet chocolate + flaky sea salt for finishing"
+        ]
+      },
+      tart: {
+        tag: "Newsletter Shortcut · Nov 24",
+        title: "Apple Frangipane Tart",
+        specs: "35 min bake · Store-bought puff pastry",
+        link: "https://yossyarefi.substack.com/p/apple-frangipane-tart",
+        method: "Roll two chilled puff pastry sheets into 10x14-inch rectangles. Spread buttery brown-sugar hazelnut frangipane leaving a 1-inch edge, layer cooked spiced cinnamon-cardamom apples on top, cover with second sheet, crimp with a fork, cut vents, egg-wash and bake 30–35 minutes until deep golden brown. Drizzle warm vanilla glaze.",
+        us: [
+          "2 sheets store-bought puff pastry, thawed & rolled 10x14 in",
+          "Whole hazelnuts (or hazelnut/almond flour) + butter + sugar + 1 egg",
+          "Apples sauteed soft with butter, brown sugar, cinnamon, nutmeg & cardamom",
+          "Glaze: powdered sugar, melted butter, 1 tbsp milk & vanilla"
+        ],
+        metric: [
+          "2 sheets (approx. 500 g) chilled puff pastry, rolled 25x35 cm",
+          "Nut frangipane blended smooth by processor or by hand",
+          "Spiced apple filling cooked down cleanly in 1 skillet",
+          "Simple warm pour-over glaze while turnover rests"
+        ]
+      },
+      jammers: {
+        tag: "Archive Favorite · Feb 2",
+        title: "Meyer Lemon & Apricot Jammers",
+        specs: "30–40 min bake · 350°F · 2.5-in rounds",
+        link: "https://yossyarefi.substack.com/p/meyer-lemon-and-apricot-jammers",
+        method: "Cut cold butter into flour, sugar, baking powder/soda, kosher salt, and Meyer lemon zest until sandy with pea-sized butter bits. Stir in 1 1/4 cups buttermilk, fold dough twice into a 1.5-inch circle, punch 2.5-inch biscuits, thumb-press deep centers, spoon in apricot jam, and bake 30–40 minutes at 350°F.",
+        us: [
+          "All-purpose flour, sugar, baking powder, soda, salt & Meyer lemon zest",
+          "Cold unsalted butter cut into 1-tbsp cubes",
+          "1 1/4 cups cold buttermilk",
+          "Spoonfuls of thick apricot (or berry) jam for centers"
+        ],
+        metric: [
+          "Dry base + bright Meyer lemon zest rubbed together",
+          "Cold diced unsalted butter kept cool for flaky layers",
+          "300 ml cold buttermilk",
+          "Thick fruit preserves (spooned into 2.5 cm thumbprint wells)"
+        ]
+      }
+    };
+
+    let activeRecipeKey = 'pie';
+    let activeUnit = 'us';
+
+    function openRecipe(key) {
+      activeRecipeKey = key;
+      activeUnit = 'us';
+      document.querySelectorAll('.unit-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      renderModal();
+      document.getElementById('recipeModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('recipeModal').classList.remove('open');
+    }
+
+    function setUnits(unit, btn) {
+      activeUnit = unit;
+      document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderIngredients();
+    }
+
+    function renderModal() {
+      const r = RECIPES[activeRecipeKey];
+      document.getElementById('mTag').textContent = r.tag;
+      document.getElementById('mTitle').textContent = r.title;
+      document.getElementById('mSpecs').textContent = r.specs;
+      document.getElementById('mMethod').textContent = r.method;
+      document.getElementById('mLink').href = r.link;
+      renderIngredients();
+    }
+
+    function renderIngredients() {
+      const r = RECIPES[activeRecipeKey];
+      const list = document.getElementById('mIngs');
+      list.innerHTML = '';
+      r[activeUnit].forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="check-box"></span><span>${item}</span>`;
+        li.onclick = () => {
+          li.classList.toggle('checked');
+          li.querySelector('.check-box').textContent = li.classList.contains('checked') ? '✓' : '';
+        };
+        list.appendChild(li);
+      });
+    }
+
+    // Filter tabs + Search
+    const filterBtns = document.querySelectorAll('.pill-btn');
+    const searchBox = document.getElementById('searchBox');
+    const recipeCards = document.querySelectorAll('#recipeGrid .recipe-card');
+    let curFilter = 'all';
+
+    function runFilter() {
+      const q = (searchBox.value || '').toLowerCase().trim();
+      recipeCards.forEach(c => {
+        const tags = c.dataset.tags || '';
+        const txt = c.textContent.toLowerCase();
+        const ok = (curFilter === 'all' || tags.includes(curFilter)) && (!q || txt.includes(q));
+        c.style.display = ok ? 'flex' : 'none';
+      });
+    }
+    filterBtns.forEach(b => b.addEventListener('click', () => {
+      filterBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      curFilter = b.dataset.filter;
+      runFilter();
+    }));
+    searchBox.addEventListener('input', runFilter);
+
+    // Intake Mode Switch
+    function setMode(mode, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (mode === 'print') {
+        document.getElementById('brandField').style.display = 'none';
+        document.getElementById('printField').style.display = 'block';
+        document.getElementById('notesLabel').textContent = 'Which photo / blog post are you framing?';
+        document.getElementById('submitBtn').innerHTML = 'Request Archival Print &rarr;';
+      } else {
+        document.getElementById('brandField').style.display = 'block';
+        document.getElementById('printField').style.display = 'none';
+        document.getElementById('notesLabel').textContent = 'Deliverables & Shoot Window';
+        document.getElementById('submitBtn').innerHTML = 'Send Brand Brief &rarr;';
+      }
+    }
+
+    document.getElementById('intakeForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
